@@ -44,10 +44,10 @@ jobs:
 
       - name: Gerar o icone se existir a imagem
         run: |
-          if [ -f assets/icon.png ]; then
+          if [ -f icon.png ]; then
             dart run flutter_launcher_icons
           else
-            echo "Sem assets/icon.png, usando o icone padrao"
+            echo "Sem icon.png, usando o icone padrao"
           fi
 
       - run: flutter build apk --release
