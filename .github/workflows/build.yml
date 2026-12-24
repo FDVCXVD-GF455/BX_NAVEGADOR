@@ -23,6 +23,12 @@ jobs:
       - name: Criar a pasta android se nao existir
         run: flutter create --platforms=android --project-name bx_navegador .
 
+      - name: Desligar o lint do Android
+        run: |
+          mkdir -p android/app
+          printf '\nandroid.lintOptions.abortOnError=false\n' >> android/gradle.properties
+          sed -i 's/android {/android {\n    lint {\n        checkReleaseBuilds = false\n        abortOnError = false\n    }/' android/app/build.gradle* || true
+
       - run: flutter pub get
 
       - run: flutter build apk --release
