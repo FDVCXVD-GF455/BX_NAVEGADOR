@@ -21,7 +21,7 @@ jobs:
           channel: stable
 
       - name: Criar a pasta android se nao existir
-        run: flutter create --platforms=android .
+        run: flutter create --platforms=android --project-name bx_navegador .
 
       - run: flutter pub get
 
